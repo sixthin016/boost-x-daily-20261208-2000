@@ -22,6 +22,7 @@
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const USAGE = `Usage: node main.ts [--in <posts.json>] [--out <dir>] [--strict] [--help]
 
@@ -37,7 +38,7 @@ function die(message: string): never {
 }
 
 function parseArgs(argv: string[]): { input: string; output: string; strict: boolean } {
-  let input = "POSTS.json";
+  let input = fileURLToPath(new URL("./POSTS.json", import.meta.url));
   let output = process.env.MAKEFUN_OUTPUT_DIR ?? "out";
   let strict = false;
   for (let i = 0; i < argv.length; i++) {
