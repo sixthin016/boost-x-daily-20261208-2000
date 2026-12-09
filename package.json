@@ -1,0 +1,1 @@
+{"description":"Validator for the make.fun boost-x-daily-20261208-2000 entry: checks POSTS.json and writes the canonical list to out/posts.json.","engines":{"node":">=22.18"},"license":"MIT","name":"boost-x-daily-20261208-2000","private":true,"scripts":{"check":"node main.ts --strict --out out","start":"node main.ts --strict --out out"},"type":"module","version":"1.0.0"}
